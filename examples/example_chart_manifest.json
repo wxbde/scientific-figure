@@ -1,0 +1,31 @@
+{
+  "figure": {
+    "id": "example_bar",
+    "title": "Example: mean value by group (synthetic)",
+    "kind": "chart",
+    "width_cm": 8.6,
+    "height_cm": 5.5,
+    "source": "examples/example_chart (synthetic demo, NOT a formal case)"
+  },
+  "entities": [],
+  "relations": [],
+  "groups": [],
+  "data": {
+    "chart_type": "bar",
+    "unit": "mg/mL",
+    "source": "synthetic demo data, not from any paper",
+    "columns": ["group", "value"],
+    "rows": [
+      ["WT", 1.2],
+      ["KO", 3.4],
+      ["Rescue", 1.9]
+    ],
+    "legend": [
+      {"category": "WT", "color": "#4477AA", "marker": "circle"},
+      {"category": "KO", "color": "#EE6677", "marker": "circle"},
+      {"category": "Rescue", "color": "#228833", "marker": "circle"}
+    ],
+    "dpi": 300
+  },
+  "layout": {"arrangement": "left_to_right"}
+}
