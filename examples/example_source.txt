@@ -1,0 +1,2 @@
+Protein A phosphorylates and activates Protein B.
+Protein B inhibits Protein C.
