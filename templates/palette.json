@@ -1,0 +1,11 @@
+{
+  "description": "Colorblind-safe categorical palettes for legends/data mapping. A category count must equal the number of used colors; do not reuse a color for two different categories in one figure.",
+  "palettes": {
+    "tol_bright": ["#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377", "#BBBBBB"],
+    "tol_muted": ["#332288", "#88CCEE", "#44AA99", "#117733", "#999933", "#DDCC77", "#CC6677", "#882255", "#AA4499"],
+    "okabe_ito": ["#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#000000"],
+    "viridis": ["#440154", "#414487", "#2A788E", "#22A884", "#7AD151", "#FDE725"],
+    "grayscale": ["#000000", "#555555", "#999999", "#CCCCCC"]
+  },
+  "default_palette": "tol_bright"
+}
