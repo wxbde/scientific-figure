@@ -1,0 +1,56 @@
+{
+  "figure": {
+    "id": "example_pathway",
+    "title": "Example: A activates B, B inhibits C",
+    "kind": "mechanism",
+    "width_cm": 8.6,
+    "height_cm": 3.5,
+    "source": "examples/example_source.txt (synthetic demo, NOT a formal case)"
+  },
+  "entities": [
+    {
+      "id": "E1",
+      "label": "Protein A",
+      "type": "protein",
+      "source": "Protein A phosphorylates and activates Protein B."
+    },
+    {
+      "id": "E2",
+      "label": "Protein B",
+      "type": "protein",
+      "source": "Protein B inhibits Protein C."
+    },
+    {
+      "id": "E3",
+      "label": "Protein C",
+      "type": "protein",
+      "source": "Protein B inhibits Protein C."
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "from": "E1",
+      "to": "E2",
+      "type": "activation",
+      "direction": "->",
+      "label": "phosphorylates",
+      "source": "Protein A phosphorylates and activates Protein B."
+    },
+    {
+      "id": "R2",
+      "from": "E2",
+      "to": "E3",
+      "type": "inhibition",
+      "direction": "-|",
+      "label": "inhibits",
+      "source": "Protein B inhibits Protein C."
+    }
+  ],
+  "groups": [],
+  "data": null,
+  "layout": {
+    "arrangement": "left_to_right",
+    "order": ["E1", "E2", "E3"]
+  }
+}
