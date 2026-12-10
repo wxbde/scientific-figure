@@ -1,0 +1,31 @@
+{
+  "description": "Journal export presets. Pick one, then render SVG->PNG at the listed dpi and export PDF. Physical sizes are single- and double-column widths for common targets.",
+  "default": "nature_single",
+  "presets": {
+    "nature_single": {
+      "width_cm": 8.6, "height_cm": 6.0, "dpi": 600,
+      "color_space": "RGB", "font": "sans",
+      "formats": ["svg", "png", "pdf"]
+    },
+    "nature_double": {
+      "width_cm": 18.0, "height_cm": 6.0, "dpi": 600,
+      "color_space": "RGB", "font": "sans",
+      "formats": ["svg", "png", "pdf"]
+    },
+    "cell_single": {
+      "width_cm": 8.5, "height_cm": 5.5, "dpi": 600,
+      "color_space": "RGB", "font": "sans",
+      "formats": ["svg", "png", "pdf"]
+    },
+    "acs_single": {
+      "width_cm": 8.5, "height_cm": 6.0, "dpi": 600,
+      "color_space": "RGB", "font": "sans",
+      "formats": ["svg", "png", "pdf"]
+    },
+    "elsevier_double": {
+      "width_cm": 19.0, "height_cm": 6.0, "dpi": 600,
+      "color_space": "RGB", "font": "sans",
+      "formats": ["svg", "png", "pdf"]
+    }
+  }
+}
