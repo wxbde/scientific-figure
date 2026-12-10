@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Figure manifest",
+  "description": "Single source of truth for figure generation. Every label, arrow, number, unit and color must be declared here with a source. The generator draws only what this manifest states.",
+  "type": "object",
+  "required": ["figure", "entities", "relations", "layout"],
+  "properties": {
+    "figure": {
+      "type": "object",
+      "required": ["id", "kind", "width_cm", "height_cm", "source"],
+      "properties": {
+        "id": {"type": "string", "description": "unique figure id, used as the output file base name"},
+        "title": {"type": "string", "description": "figure title; use the source wording or a neutral label, never invent claims"},
+        "panel": {"type": "string", "description": "optional subfigure/panel label (e.g. a, b, c) drawn as a bold corner label"},
+        "kind": {"enum": ["schematic", "mechanism", "flowchart", "chart"]},
+        "width_cm": {"type": "number", "description": "physical width in cm (journal single column ~8.6)"},
+        "height_cm": {"type": "number"},
+        "source": {"type": "string", "description": "input material identifier (file name / paper / table)"}
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string", "description": "display label; may be a normalized form"},
+          "source_term": {"type": "string", "description": "the verbatim phrase in the source that this entity corresponds to (e.g. label='p53 (nuclear)', source_term='nuclear P53'). Required whenever label is not itself verbatim."},
+          "type": {"enum": ["gene", "protein", "complex", "molecule", "metabolite", "cell", "tissue", "organ", "organism", "process", "state", "treatment", "condition", "phenotype", "pathway", "subunit", "site", "sample", "reagent"]},
+          "note": {"type": "string"},
+          "source": {"type": "string", "description": "verbatim sentence/cell plus location (page/line/table)"},
+          "alt_label": {"type": "string", "description": "an accepted synonym that also appears in the source"},
+          "from_figure": {"type": "boolean", "description": "true only when the label came from figure OCR rather than text"},
+          "from_data": {"type": "boolean", "description": "true only when the label came from a data table cell"}
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "type", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "from": {"type": "string", "description": "source entity id; arrow points FROM here"},
+          "to": {"type": "string", "description": "target entity id; arrow points TO here"},
+          "type": {"enum": ["activation", "inhibition", "binding", "transformation", "transport", "causal", "temporal", "part_of", "contains", "sequence"]},
+          "direction": {"enum": ["->", "-|", "<->", "--", "<-"], "description": "-> arrow, -| inhibition bar, -- binding line, <-> bidirectional"},
+          "label": {"type": "string", "description": "verbatim relation verb, if any"},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "description": "containment / hierarchy boundaries (e.g. membrane, complex, pathway stage); do not use for parallel nodes",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "contains", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "contains": {"type": "array", "items": {"type": "string"}, "description": "entity ids inside this group"},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "data": {
+      "type": ["object", "null"],
+      "description": "required for kind=chart; null otherwise",
+      "required": ["unit", "columns", "rows", "source"],
+      "properties": {
+        "chart_type": {"enum": ["bar", "line", "scatter"], "default": "bar"},
+        "unit": {"type": "string", "description": "unit for the value column(s); numbers must carry a unit"},
+        "columns": {"type": "array", "items": {"type": "string"}, "minItems": 2, "description": "first column = categories/x, remaining columns = one value series each"},
+        "rows": {"type": "array", "items": {"type": "array"}, "description": "one value per row, matching columns"},
+        "legend": {"type": "array", "items": {"type": "object", "required": ["category", "color"], "properties": {"category": {"type": "string"}, "color": {"type": "string"}, "marker": {"type": "string"}}}, "description": "for a single value series: categories must equal data categories exactly and color count = category count. For multiple value series the legend is generated from the series names automatically; leave legend empty."},
+        "ylabel": {"type": "string", "description": "optional explicit y-axis label; default is '<first series> (<unit>)' for one series, or the unit for multiple series"},
+        "source": {"type": "string"},
+        "dpi": {"type": "integer", "default": 300}
+      }
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "arrangement": {"enum": ["left_to_right", "top_down", "grid"], "default": "left_to_right"},
+        "order": {"type": "array", "items": {"type": "string"}, "description": "entity ids in reading/drawing order"}
+      }
+    }
+  }
+}
